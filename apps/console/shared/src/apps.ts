@@ -20,7 +20,8 @@
  */
 export const HOST_APP_SLUG = 'console'
 
-export type ChildBindingKey = 'DB_RECIPES' | 'DB_FITNESS' | 'DB_HOBBIES'
+/** One `DB_<SLUG>` key per registered app. `never` while no apps are registered. */
+export type ChildBindingKey = never
 
 export interface ManagedApp {
   /** URL slug; the landing-grid card links to `/<slug>/`. */
@@ -41,35 +42,4 @@ export interface ManagedApp {
   databaseId: string
 }
 
-export const MANAGED_APPS: ManagedApp[] = [
-  {
-    slug: 'recipes',
-    name: 'Recipe Box',
-    description: 'Recipes to try out.',
-    icon: '🍳',
-    accent: 'from-amber-400 to-orange-300',
-    bindingKey: 'DB_RECIPES',
-    dbName: 'home-recipes-mini-app-prod-db',
-    databaseId: '0536c6b8-3f42-4c11-a0af-a26be54e5413',
-  },
-  {
-    slug: 'fitness',
-    name: 'Fitness',
-    description: 'Track your workouts.',
-    icon: '💪',
-    accent: 'from-emerald-400 to-teal-300',
-    bindingKey: 'DB_FITNESS',
-    dbName: 'home-fitness-mini-app-prod-db',
-    databaseId: '0c4a640a-7a77-4bc2-86f3-f03386f79f9c',
-  },
-  {
-    slug: 'hobbies',
-    name: 'Hobbies',
-    description: 'Track your hobbies.',
-    icon: '🎨',
-    accent: 'from-purple-400 to-pink-300',
-    bindingKey: 'DB_HOBBIES',
-    dbName: 'home-hobbies-mini-app-prod-db',
-    databaseId: '09f9d2e5-cfb0-47b1-888e-4e62fc5a8cb1',
-  },
-]
+export const MANAGED_APPS: ManagedApp[] = []

@@ -24,7 +24,7 @@
     "dev:client:simulator": "pnpm --filter=./client dev:simulator",
     "dev:server": "wrangler dev --local",
     "deploy:cloudflare": "pnpm build && alchemy deploy",
-    "destroy:cloudflare": "alchemy destroy",
+    "destroy:cloudflare": "tsx --env-file-if-exists=.env alchemy.run.ts --destroy",
     "build": "pnpm run --filter=@starter/shared build && pnpm run --filter=./client build",
     "build:client": "pnpm --filter=./client build",
     "db:generate-migrations": "pnpm --filter=./server db:generate-migrations",
